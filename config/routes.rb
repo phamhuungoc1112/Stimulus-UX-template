@@ -15,6 +15,10 @@ Rails.application.routes.draw do
   # Locale switcher
   post "switch_locale", to: "application#switch_locale"
 
+  # Presentation routes
+  get "presentation/interaction-layer", to: "presentation#interaction_layer", as: :interaction_layer_presentation
+  get "presentation/reveal/:section", to: "presentation#reveal", as: :reveal_section
+
   # Demo routes
   namespace :demos do
     # Loading States demos

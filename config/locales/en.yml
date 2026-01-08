@@ -2,6 +2,7 @@ en:
   nav:
     brand: "UX Demo"
     home: "Home"
+    presentation: "Presentation"
     loading_states: "Loading States"
     form_submit: "Form Submit"
     data_fetch: "Data Fetch"
@@ -14,6 +15,10 @@ en:
     title: "Loading States, Animation & UX Demo"
     subtitle: "Interaction Layer: JavaScript, Hotwire & User Experience"
     description: "Learn how to improve UX through visual feedback"
+    
+    presentation_title: "Presentation: Interaction Layer in Rails"
+    presentation_desc: "An interactive presentation about how Rails apps respond to users. Discover why good UX doesn't need SPA."
+    start_presentation: "Start Presentation"
     
     loading_states_title: "Loading States"
     loading_states_desc: "Different loading patterns for different scenarios. Compare spinner vs skeleton approaches."

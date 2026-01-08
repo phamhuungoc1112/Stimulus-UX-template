@@ -1,0 +1,64 @@
+<turbo-frame id="conclusion-section-3">
+  <div class="animate-fadeIn">
+    <!-- Conclusion Content -->
+    <div class="bg-gradient-to-r from-green-50 to-teal-50 border-2 border-green-500 p-8 rounded-xl">
+      <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+        <span class="text-3xl mr-3">✅</span>
+        Kết luận
+      </h3>
+
+      <div class="space-y-4 text-gray-800">
+        <p class="text-lg font-semibold text-center">
+          Loading State không phải "enhancement",<br>
+          <span class="text-green-600 text-xl">nó là hạ tầng UX.</span>
+        </p>
+
+        <div class="bg-white p-6 rounded-lg border border-green-200">
+          <p class="font-semibold text-gray-900 mb-4">Trong Rails + Stimulus:</p>
+          
+          <div class="space-y-4">
+            <div class="flex items-start bg-blue-50 p-4 rounded-lg">
+              <span class="text-2xl mr-3">📝</span>
+              <div class="flex-1">
+                <p class="font-semibold text-blue-900">Submit → disable + spinner</p>
+                <p class="text-sm text-gray-600 mt-1">Chặn double submit, user biết đang xử lý</p>
+                <code class="text-xs bg-gray-100 px-2 py-1 rounded mt-2 block">data-turbo-submits-with="Đang gửi..."</code>
+              </div>
+            </div>
+            
+            <div class="flex items-start bg-purple-50 p-4 rounded-lg">
+              <span class="text-2xl mr-3">🔄</span>
+              <div class="flex-1">
+                <p class="font-semibold text-purple-900">Turbo request → placeholder / skeleton</p>
+                <p class="text-sm text-gray-600 mt-1">User thấy cấu trúc content sắp có</p>
+                <code class="text-xs bg-gray-100 px-2 py-1 rounded mt-2 block">turbo-frame với aria-busy="true"</code>
+              </div>
+            </div>
+            
+            <div class="flex items-start bg-yellow-50 p-4 rounded-lg">
+              <span class="text-2xl mr-3">⚙️</span>
+              <div class="flex-1">
+                <p class="font-semibold text-yellow-900">Background job → trạng thái "đang xử lý"</p>
+                <p class="text-sm text-gray-600 mt-1">Toast + polling để update tiến độ</p>
+                <code class="text-xs bg-gray-100 px-2 py-1 rounded mt-2 block">Turbo Stream + polling controller</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-green-100 border-l-4 border-green-600 p-4 rounded-r">
+          <p class="text-center font-bold text-green-900">
+            👉 Chỉ cần 1 controller Stimulus nhỏ, UX cải thiện ngay.
+          </p>
+        </div>
+
+        <div class="bg-gradient-to-r from-green-600 to-teal-600 text-white p-4 rounded-lg text-center">
+          <p class="font-semibold">
+            💡 Loading State = "App đang lắng nghe bạn"
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</turbo-frame>
+

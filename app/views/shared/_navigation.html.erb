@@ -12,6 +12,12 @@
       <div class="hidden md:flex md:items-center md:space-x-4">
         <%= link_to t('nav.home'), root_path, class: nav_link_class(root_path) %>
         
+        <!-- Presentation Link with Badge -->
+        <%= link_to interaction_layer_presentation_path, class: "#{nav_link_class(interaction_layer_presentation_path)} relative" do %>
+          🎯 <%= t('nav.presentation') %>
+          <span class="absolute -top-1 -right-1 bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-pulse">NEW</span>
+        <% end %>
+        
         <div class="relative group">
           <button class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 inline-flex items-center">
             <%= t('nav.loading_states') %>
@@ -64,6 +70,14 @@
   <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200">
     <div class="px-2 pt-2 pb-3 space-y-1">
       <%= link_to t('nav.home'), root_path, class: "block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
+      
+      <!-- Mobile Presentation Link -->
+      <%= link_to interaction_layer_presentation_path, class: "block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 relative" do %>
+        <span class="flex items-center">
+          🎯 <%= t('nav.presentation') %>
+          <span class="ml-2 bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">NEW</span>
+        </span>
+      <% end %>
       
       <div class="px-3 py-2 text-sm font-semibold text-gray-500 uppercase tracking-wider"><%= t('nav.loading_states') %></div>
       <%= link_to t('nav.form_submit'), demos_form_submit_path, class: "block px-6 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>

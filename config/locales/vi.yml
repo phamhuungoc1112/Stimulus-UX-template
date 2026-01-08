@@ -2,6 +2,7 @@ vi:
   nav:
     brand: "UX Demo"
     home: "Trang chủ"
+    presentation: "Presentation"
     loading_states: "Trạng thái Loading"
     form_submit: "Gửi Form"
     data_fetch: "Tải Dữ liệu"
@@ -14,6 +15,10 @@ vi:
     title: "Demo Loading States, Animation & UX"
     subtitle: "Interaction Layer: JavaScript, Hotwire & Trải nghiệm người dùng"
     description: "Học cách cải thiện UX thông qua phản hồi trực quan"
+    
+    presentation_title: "Presentation: Interaction Layer trong Rails"
+    presentation_desc: "Một bài thuyết trình tương tác về cách Rails app phản ứng với người dùng. Tìm hiểu tại sao UX tốt không cần SPA."
+    start_presentation: "Bắt đầu Presentation"
     
     loading_states_title: "Trạng thái Loading"
     loading_states_desc: "Các pattern loading khác nhau cho từng tình huống. So sánh giữa spinner và skeleton."

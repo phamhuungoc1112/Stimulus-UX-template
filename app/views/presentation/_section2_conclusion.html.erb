@@ -1,0 +1,62 @@
+<turbo-frame id="conclusion-section-2">
+  <div class="animate-fadeIn">
+    <!-- Conclusion Content -->
+    <div class="bg-gradient-to-r from-red-50 to-orange-50 border-2 border-red-500 p-8 rounded-xl">
+      <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+        <span class="text-3xl mr-3">✅</span>
+        Kết luận
+      </h3>
+
+      <div class="space-y-4 text-gray-800">
+        <p class="text-lg font-semibold">
+          UX "chậm" trong Rails app 
+          <span class="text-red-600">không chỉ liên quan đến performance.</span>
+        </p>
+
+        <div class="bg-white p-6 rounded-lg border border-red-200">
+          <p class="font-semibold text-gray-900 mb-4">Vấn đề là:</p>
+          
+          <div class="space-y-3">
+            <div class="flex items-start">
+              <span class="text-2xl mr-3">🤐</span>
+              <div>
+                <p class="font-semibold text-red-600">App xử lý nhưng không nói gì</p>
+                <p class="text-sm text-gray-600">User nhìn màn hình trống, không biết gì đang xảy ra</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <span class="text-2xl mr-3">❓</span>
+              <div>
+                <p class="font-semibold text-orange-600">User không biết có đang chạy không</p>
+                <p class="text-sm text-gray-600">Click có hoạt động không? Có cần click lại?</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <span class="text-2xl mr-3">⏳</span>
+              <div>
+                <p class="font-semibold text-yellow-600">User không biết có cần đợi không</p>
+                <p class="text-sm text-gray-600">Đợi bao lâu? Có bị lỗi không?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-red-100 border-l-4 border-red-600 p-4 rounded-r">
+          <p class="text-lg font-bold text-red-900 text-center">
+            👉 Silence = lag trong cảm nhận UX
+          </p>
+        </div>
+
+        <div class="bg-white p-4 rounded-lg border border-gray-200">
+          <p class="text-sm text-gray-600 italic">
+            💡 <strong>Thực tế:</strong> Một request 300ms có loading state cảm giác 
+            <strong>nhanh hơn</strong> request 100ms không có feedback gì.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</turbo-frame>
+

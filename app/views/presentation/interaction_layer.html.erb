@@ -1,0 +1,539 @@
+<div class="min-h-screen bg-gradient-to-b from-gray-50 to-white" data-controller="scroll-progress">
+  <!-- Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-1 bg-gray-200 z-50">
+    <div data-scroll-progress-target="bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="max-w-6xl mx-auto px-6 py-20 text-center">
+    <h1 class="text-6xl font-bold text-gray-900 mb-6">
+      🎯 Interaction Layer trong Rails
+    </h1>
+    <p class="text-2xl text-gray-600 mb-8">
+      Yếu tố quyết định trải nghiệm người dùng mà dev thường quên
+    </p>
+    <div class="flex justify-center gap-4">
+      <%= link_to "🚀 Xem Demos", demos_form_submit_path, target: "_blank", class: "px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors" %>
+      <a href="#section-1" class="px-6 py-3 bg-gray-100 text-gray-900 rounded-lg hover:bg-gray-200 transition-colors">
+        📖 Bắt đầu
+      </a>
+    </div>
+  </div>
+
+  <!-- Section 1: Interaction Layer là gì -->
+  <section id="section-1" class="max-w-6xl mx-auto px-6 py-16 scroll-mt-20" data-scroll-progress-target="section">
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+      <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-blue-500 pb-4">
+        1️⃣ Interaction Layer là gì?
+      </h2>
+
+      <!-- Question -->
+      <div class="mb-8 bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-lg">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-3">❓ Câu hỏi</h3>
+        <p class="text-xl text-gray-700">
+          Khi user click một nút trong app Rails, bao nhiêu phần trăm trải nghiệm phụ thuộc vào controller?
+        </p>
+      </div>
+
+      <!-- Discussion Points - Collapsible -->
+      <div class="mb-8" data-controller="discussion">
+        <button 
+          data-discussion-target="button"
+          data-action="click->discussion#toggle"
+          class="w-full flex items-center justify-between bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg hover:bg-blue-100 transition-colors cursor-pointer">
+          <h3 class="text-2xl font-semibold text-gray-900">💬 Góc thảo luận</h3>
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        
+        <div data-discussion-target="content" class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg mt-2">
+          <ul class="space-y-3 text-gray-700">
+            <li class="flex items-start">
+              <span class="text-blue-600 mr-2">•</span>
+              <span>Controller trả về 200 OK → user đã thấy "ổn" chưa?</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-blue-600 mr-2">•</span>
+              <span>Turbo render HTML xong → UX đã tốt chưa?</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-blue-600 mr-2">•</span>
+              <span>Tại sao cùng logic backend, có màn hình dùng "mượt" hơn màn hình khác?</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Reveal Turbo Frame -->
+      <turbo-frame id="conclusion-section-1" class="block">
+        <div class="text-center">
+          <button 
+            data-controller="reveal" 
+            data-action="click->reveal#show"
+            data-reveal-section-value="1"
+            class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-xl font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg">
+            🎯 Kết luận
+          </button>
+        </div>
+      </turbo-frame>
+
+      <!-- Demo Links -->
+      <div class="mt-8 pt-8 border-t border-gray-200">
+        <h4 class="font-semibold text-gray-900 mb-3">🔗 Xem thực tế:</h4>
+        <div class="flex flex-wrap gap-3">
+          <%= link_to "Form Submit Demo", demos_form_submit_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base" %>
+          <%= link_to "Page Transition Demo", demos_page_transition_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base" %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Vì sao UX Rails app "chậm" -->
+  <section id="section-2" class="max-w-6xl mx-auto px-6 py-16 scroll-mt-20" data-scroll-progress-target="section">
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+      <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-red-500 pb-4">
+        2️⃣ Vì sao UX Rails app lại có "cảm giác chậm"?
+      </h2>
+
+      <!-- Question -->
+      <div class="mb-8 bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-lg">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-3">❓ Câu hỏi</h3>
+        <p class="text-xl text-gray-700">
+          Có bao nhiêu lần bạn tối ưu query, nhưng user vẫn bảo app chậm, lag?
+        </p>
+      </div>
+
+      <!-- Discussion Points - Collapsible -->
+      <div class="mb-8" data-controller="discussion">
+        <button 
+          data-discussion-target="button"
+          data-action="click->discussion#toggle"
+          class="w-full flex items-center justify-between bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg hover:bg-blue-100 transition-colors cursor-pointer">
+          <h3 class="text-2xl font-semibold text-gray-900">💬 Góc thảo luận</h3>
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        
+        <div data-discussion-target="content" class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg mt-2">
+          <div class="space-y-4 text-gray-700">
+            <div>
+              <p class="font-semibold mb-2">Turbo request chạy 200–300ms</p>
+              <p class="text-sm">Nhưng sau khi click:</p>
+              <ul class="list-disc list-inside ml-4 mt-2 space-y-1 text-sm">
+                <li>Button vẫn click được</li>
+                <li>Không có loading</li>
+                <li>Không có trạng thái</li>
+              </ul>
+              <p class="mt-2 font-semibold text-red-600">→ User làm gì tiếp theo?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reveal Turbo Frame -->
+      <turbo-frame id="conclusion-section-2" class="block">
+        <div class="text-center">
+          <button 
+            data-controller="reveal" 
+            data-action="click->reveal#show"
+            data-reveal-section-value="2"
+            class="px-8 py-4 bg-gradient-to-r from-red-600 to-orange-600 text-white text-xl font-semibold rounded-lg hover:from-red-700 hover:to-orange-700 transition-all transform hover:scale-105 shadow-lg">
+            🎯 Kết luận
+          </button>
+        </div>
+      </turbo-frame>
+
+      <!-- Demo Links -->
+      <div class="mt-8 pt-8 border-t border-gray-200">
+        <h4 class="font-semibold text-gray-900 mb-3">🔗 Xem thực tế:</h4>
+        <div class="flex flex-wrap gap-3">
+          <%= link_to "Data Fetch Demo", demos_data_fetch_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base" %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Loading State -->
+  <section id="section-3" class="max-w-6xl mx-auto px-6 py-16 scroll-mt-20" data-scroll-progress-target="section">
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+      <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-green-500 pb-4">
+        3️⃣ Loading State: thứ Rails app hay thiếu nhất
+      </h2>
+
+      <!-- Question -->
+      <div class="mb-8 bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-lg">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-3">❓ Câu hỏi</h3>
+        <p class="text-xl text-gray-700">
+          Trong code hiện tại, có bao nhiêu action không có loading state?
+        </p>
+      </div>
+
+      <!-- Discussion Points - Collapsible -->
+      <div class="mb-8" data-controller="discussion">
+        <button 
+          data-discussion-target="button"
+          data-action="click->discussion#toggle"
+          class="w-full flex items-center justify-between bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg hover:bg-blue-100 transition-colors cursor-pointer">
+          <h3 class="text-2xl font-semibold text-gray-900">💬 Góc thảo luận</h3>
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        
+        <div data-discussion-target="content" class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg mt-2">
+          <div class="space-y-4 text-gray-700">
+            <div>
+              <p class="font-semibold">Form submit:</p>
+              <ul class="list-disc list-inside ml-4 mt-1 space-y-1 text-sm">
+                <li>Có disable button không?</li>
+                <li>Có chặn double submit không?</li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-semibold">Turbo Frame update:</p>
+              <ul class="list-disc list-inside ml-4 mt-1 space-y-1 text-sm">
+                <li>Trong lúc chờ response, UI ra sao?</li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-semibold">Navigation:</p>
+              <ul class="list-disc list-inside ml-4 mt-1 space-y-1 text-sm">
+                <li>User có biết đang chuyển trang không?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reveal Turbo Frame -->
+      <turbo-frame id="conclusion-section-3" class="block">
+        <div class="text-center">
+          <button 
+            data-controller="reveal" 
+            data-action="click->reveal#show"
+            data-reveal-section-value="3"
+            class="px-8 py-4 bg-gradient-to-r from-green-600 to-teal-600 text-white text-xl font-semibold rounded-lg hover:from-green-700 hover:to-teal-700 transition-all transform hover:scale-105 shadow-lg">
+            🎯 Kết luận
+          </button>
+        </div>
+      </turbo-frame>
+
+      <!-- Demo Links -->
+      <div class="mt-8 pt-8 border-t border-gray-200">
+        <h4 class="font-semibold text-gray-900 mb-3">🔗 Xem thực tế:</h4>
+        <div class="flex flex-wrap gap-3">
+          <%= link_to "Form Submit Demo", demos_form_submit_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base" %>
+          <%= link_to "Background Job Demo", demos_background_job_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base" %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Spinner vs Skeleton -->
+  <section id="section-4" class="max-w-6xl mx-auto px-6 py-16 scroll-mt-20" data-scroll-progress-target="section">
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+      <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-orange-500 pb-4">
+        4️⃣ Spinner vs Skeleton: Loading State thực tế trong Rails
+      </h2>
+
+      <!-- Question -->
+      <div class="mb-8 bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-lg">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-3">❓ Câu hỏi mở đầu</h3>
+        <p class="text-xl text-gray-700">
+          Khi dữ liệu đang load, spinner có thật sự là lựa chọn tốt nhất không?
+        </p>
+      </div>
+
+      <!-- Discussion Points - Collapsible -->
+      <div class="mb-8" data-controller="discussion">
+        <button 
+          data-discussion-target="button"
+          data-action="click->discussion#toggle"
+          class="w-full flex items-center justify-between bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg hover:bg-blue-100 transition-colors cursor-pointer">
+          <h3 class="text-2xl font-semibold text-gray-900">💬 Góc thảo luận</h3>
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        
+        <div data-discussion-target="content" class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg mt-2">
+          <div class="space-y-6 text-gray-700">
+            <div>
+              <ul class="list-disc list-inside ml-4 space-y-2">
+                <li>Spinner nói với user điều gì?</li>
+                <li>Spinner có cho user biết:
+                  <ul class="list-circle list-inside ml-6 mt-1 space-y-1 text-base">
+                    <li>Sắp load cái gì không?</li>
+                    <li>Màn hình trông ra sao không?</li>
+                  </ul>
+                </li>
+                <li>Với list / table: Spinner 2s vs skeleton 2s → cảm giác khác nhau thế nào?</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg border border-blue-200">
+              <p class="font-semibold text-gray-900 mb-2">🧠 Đặt tình huống quen thuộc:</p>
+              <div class="text-base space-y-2">
+                <p><strong>Turbo Frame load một list 20 records</strong></p>
+                <p>Query mất ~800ms</p>
+                <p class="mt-3 font-semibold">Trong 800ms đó:</p>
+                <div class="grid md:grid-cols-2 gap-3 mt-2">
+                  <div class="bg-red-50 p-3 rounded border border-red-200">
+                    <p class="font-semibold text-red-900">Spinner</p>
+                    <p class="text-sm text-red-700">→ màn hình trống</p>
+                  </div>
+                  <div class="bg-green-50 p-3 rounded border border-green-200">
+                    <p class="font-semibold text-green-900">Skeleton</p>
+                    <p class="text-sm text-green-700">→ layout đã hiện</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="font-semibold text-gray-900 mb-2">Câu hỏi:</p>
+              <ul class="list-disc list-inside ml-4 space-y-1">
+                <li>Layout render trước có giúp user yên tâm không?</li>
+                <li>Có giúp app "cảm giác nhanh hơn" không?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reveal Turbo Frame -->
+      <turbo-frame id="conclusion-section-4" class="block">
+        <div class="text-center">
+          <button 
+            data-controller="reveal" 
+            data-action="click->reveal#show"
+            data-reveal-section-value="4"
+            class="px-8 py-4 bg-gradient-to-r from-orange-600 to-red-600 text-white text-xl font-semibold rounded-lg hover:from-orange-700 hover:to-red-700 transition-all transform hover:scale-105 shadow-lg">
+            🎯 Kết luận
+          </button>
+        </div>
+      </turbo-frame>
+
+      <!-- Demo Links -->
+      <div class="mt-8 pt-8 border-t border-gray-200">
+        <h4 class="font-semibold text-gray-900 mb-3">🔗 Xem thực tế:</h4>
+        <div class="flex flex-wrap gap-3">
+          <%= link_to "Form Submit (Spinner vs Skeleton)", demos_form_submit_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base" %>
+          <%= link_to "Data Fetch (Comparison)", demos_data_fetch_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base" %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Animation -->
+  <section id="section-5" class="max-w-6xl mx-auto px-6 py-16 scroll-mt-20" data-scroll-progress-target="section">
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+      <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-purple-500 pb-4">
+        5️⃣ Animation: khi nào nên, khi nào không?
+      </h2>
+
+      <!-- Question -->
+      <div class="mb-8 bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-lg">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-3">❓ Câu hỏi</h3>
+        <p class="text-xl text-gray-700">
+          Bạn có nghĩ Rails app nội bộ cần animation không?
+        </p>
+      </div>
+
+      <!-- Discussion Points - Collapsible -->
+      <div class="mb-8" data-controller="discussion">
+        <button 
+          data-discussion-target="button"
+          data-action="click->discussion#toggle"
+          class="w-full flex items-center justify-between bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg hover:bg-blue-100 transition-colors cursor-pointer">
+          <h3 class="text-2xl font-semibold text-gray-900">💬 Góc thảo luận</h3>
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        
+        <div data-discussion-target="content" class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg mt-2">
+          <div class="space-y-4 text-gray-700">
+            <div>
+              <p class="font-semibold">Khi Turbo Stream append item:</p>
+              <p class="text-base ml-4 mt-1">Item "nhảy" ra → user có hiểu không?</p>
+            </div>
+            <div>
+              <p class="font-semibold">Khi remove item:</p>
+              <p class="text-base ml-4 mt-1">Biến mất ngay → user có chắc nó đã bị xoá?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reveal Turbo Frame -->
+      <turbo-frame id="conclusion-section-5" class="block">
+        <div class="text-center">
+          <button 
+            data-controller="reveal" 
+            data-action="click->reveal#show"
+            data-reveal-section-value="5"
+            class="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-xl font-semibold rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105 shadow-lg">
+            🎯 Kết luận
+          </button>
+        </div>
+      </turbo-frame>
+
+      <!-- Demo Links -->
+      <div class="mt-8 pt-8 border-t border-gray-200">
+        <h4 class="font-semibold text-gray-900 mb-3">🔗 Xem thực tế:</h4>
+        <div class="flex flex-wrap gap-3">
+          <%= link_to "Animation Demo", demos_animations_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base" %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Feedback -->
+  <section id="section-6" class="max-w-6xl mx-auto px-6 py-16 scroll-mt-20" data-scroll-progress-target="section">
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+      <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-indigo-500 pb-4">
+        6️⃣ Feedback: Rails app đang nói chuyện với user thế nào?
+      </h2>
+
+      <!-- Question -->
+      <div class="mb-8 bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-lg">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-3">❓ Câu hỏi</h3>
+        <p class="text-xl text-gray-700">
+          Sau khi user hoàn thành một action, app của bạn có nói gì không?
+        </p>
+      </div>
+
+      <!-- Discussion Points - Collapsible -->
+      <div class="mb-8" data-controller="discussion">
+        <button 
+          data-discussion-target="button"
+          data-action="click->discussion#toggle"
+          class="w-full flex items-center justify-between bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg hover:bg-blue-100 transition-colors cursor-pointer">
+          <h3 class="text-2xl font-semibold text-gray-900">💬 Góc thảo luận</h3>
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        
+        <div data-discussion-target="content" class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg mt-2">
+          <div class="space-y-4 text-gray-700">
+            <p class="font-semibold">Có action nào:</p>
+            <ul class="list-disc list-inside ml-4 space-y-2 text-base">
+              <li>Thành công nhưng không feedback?</li>
+              <li>Error nhưng message chung chung?</li>
+              <li>Flash message hiện ở đâu?</li>
+              <li>Error có nằm ngay input không?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reveal Turbo Frame -->
+      <turbo-frame id="conclusion-section-6" class="block">
+        <div class="text-center">
+          <button 
+            data-controller="reveal" 
+            data-action="click->reveal#show"
+            data-reveal-section-value="6"
+            class="px-8 py-4 bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-xl font-semibold rounded-lg hover:from-indigo-700 hover:to-blue-700 transition-all transform hover:scale-105 shadow-lg">
+            🎯 Kết luận
+          </button>
+        </div>
+      </turbo-frame>
+
+      <!-- Demo Links -->
+      <div class="mt-8 pt-8 border-t border-gray-200">
+        <h4 class="font-semibold text-gray-900 mb-3">🔗 Xem thực tế:</h4>
+        <div class="flex flex-wrap gap-3">
+          <%= link_to "Visual Feedback Demo", demos_visual_feedback_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base" %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Final Conclusion -->
+  <section id="section-7" class="max-w-6xl mx-auto px-6 py-16 scroll-mt-20" data-scroll-progress-target="section">
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+      <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-yellow-500 pb-4">
+        7️⃣ Interaction Layer giải quyết vấn đề gì cho dev?
+      </h2>
+
+      <!-- Question -->
+      <div class="mb-8 bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-lg">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-3">❓ Câu hỏi</h3>
+        <p class="text-xl text-gray-700">
+          Interaction Layer giúp dev nhiều hay chỉ giúp user?
+        </p>
+      </div>
+
+      <!-- Discussion Points - Collapsible -->
+      <div class="mb-8" data-controller="discussion">
+        <button 
+          data-discussion-target="button"
+          data-action="click->discussion#toggle"
+          class="w-full flex items-center justify-between bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg hover:bg-blue-100 transition-colors cursor-pointer">
+          <h3 class="text-2xl font-semibold text-gray-900">💬 Góc thảo luận</h3>
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        
+        <div data-discussion-target="content" class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg mt-2">
+          <div class="space-y-3 text-gray-700">
+            <p>Double submit → bug backend</p>
+            <p>User không hiểu → ticket support</p>
+            <p>UX mơ hồ → khó debug</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reveal Turbo Frame -->
+      <turbo-frame id="conclusion-section-7" class="block">
+        <div class="text-center">
+          <button 
+            data-controller="reveal" 
+            data-action="click->reveal#show"
+            data-reveal-section-value="7"
+            class="px-8 py-4 bg-gradient-to-r from-yellow-600 to-red-600 text-white text-xl font-semibold rounded-lg hover:from-yellow-700 hover:to-red-700 transition-all transform hover:scale-105 shadow-lg">
+            🎯 Kết luận
+          </button>
+        </div>
+      </turbo-frame>
+
+      <!-- Demo Links -->
+      <div class="mt-8 pt-8 border-t border-gray-200">
+        <h4 class="font-semibold text-gray-900 mb-3">🔗 Xem tất cả demos:</h4>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <%= link_to "Form Submit", demos_form_submit_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base text-center" %>
+          <%= link_to "Data Fetch", demos_data_fetch_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base text-center" %>
+          <%= link_to "Page Transition", demos_page_transition_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base text-center" %>
+          <%= link_to "Background Job", demos_background_job_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base text-center" %>
+          <%= link_to "Animations", demos_animations_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base text-center" %>
+          <%= link_to "Visual Feedback", demos_visual_feedback_path, target: "_blank", class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-base text-center" %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <div class="max-w-6xl mx-auto px-6 py-20 text-center">
+    <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-12 text-white">
+      <h2 class="text-4xl font-bold mb-4">
+        🎉 UX tốt trong Rails không cần SPA
+      </h2>
+      <p class="text-2xl mb-6 opacity-90">
+        Chỉ cần: Loading đúng chỗ, Feedback rõ ràng, Animation vừa đủ
+      </p>
+      <p class="text-3xl font-bold">
+        Đừng để user phải đoán.
+      </p>
+      <div class="mt-8">
+        <%= link_to "🚀 Khám phá tất cả Demos", root_path, class: "inline-block px-8 py-4 bg-white text-blue-600 rounded-lg hover:bg-gray-100 transition-colors font-semibold" %>
+      </div>
+    </div>
+  </div>
+</div>
+

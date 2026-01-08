@@ -1,0 +1,75 @@
+<turbo-frame id="conclusion-section-4">
+  <div class="animate-fadeIn">
+    <!-- Conclusion Content -->
+    <div class="bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-500 p-8 rounded-xl">
+      <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+        <span class="text-3xl mr-3">✅</span>
+        Kết luận
+      </h3>
+
+      <div class="space-y-4 text-gray-800">
+        <p class="text-lg font-semibold text-center">
+          Animation trong Rails 
+          <span class="text-purple-600">không để làm đẹp,</span><br>
+          mà để <span class="text-pink-600 text-xl">giải thích chuyện gì vừa xảy ra.</span>
+        </p>
+
+        <div class="bg-white p-6 rounded-lg border border-purple-200">
+          <p class="font-semibold text-gray-900 mb-4">Thực tế:</p>
+          
+          <div class="space-y-4">
+            <div class="flex items-start bg-blue-50 p-4 rounded-lg">
+              <span class="text-2xl mr-3">➕</span>
+              <div class="flex-1">
+                <p class="font-semibold text-blue-900">Append → slide in</p>
+                <p class="text-sm text-gray-600 mt-1">Item mới trượt vào → user hiểu có thứ mới được thêm</p>
+                <code class="text-xs bg-gray-100 px-2 py-1 rounded mt-2 block">transition: transform 0.3s ease-out</code>
+              </div>
+            </div>
+            
+            <div class="flex items-start bg-red-50 p-4 rounded-lg">
+              <span class="text-2xl mr-3">🗑️</span>
+              <div class="flex-1">
+                <p class="font-semibold text-red-900">Remove → fade out</p>
+                <p class="text-sm text-gray-600 mt-1">Item mờ dần → user chắc chắn nó bị xóa</p>
+                <code class="text-xs bg-gray-100 px-2 py-1 rounded mt-2 block">transition: opacity 0.3s ease-in</code>
+              </div>
+            </div>
+            
+            <div class="flex items-start bg-green-50 p-4 rounded-lg">
+              <span class="text-2xl mr-3">🔔</span>
+              <div class="flex-1">
+                <p class="font-semibold text-green-900">Toast → fade + auto hide</p>
+                <p class="text-sm text-gray-600 mt-1">Hiện mượt, biến mất tự nhiên sau vài giây</p>
+                <code class="text-xs bg-gray-100 px-2 py-1 rounded mt-2 block">animation: fadeInOut 3s ease-in-out</code>
+              </div>
+            </div>
+
+            <div class="flex items-start bg-yellow-50 p-4 rounded-lg">
+              <span class="text-2xl mr-3">⚠️</span>
+              <div class="flex-1">
+                <p class="font-semibold text-yellow-900">Error → shake</p>
+                <p class="text-sm text-gray-600 mt-1">Input rung nhẹ → user biết có lỗi ở đây</p>
+                <code class="text-xs bg-gray-100 px-2 py-1 rounded mt-2 block">animation: shake 0.5s ease</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-purple-100 border-l-4 border-purple-600 p-4 rounded-r">
+          <p class="text-center font-bold text-purple-900">
+            👉 80% chỉ cần CSS transition + class toggle từ Stimulus.
+          </p>
+        </div>
+
+        <div class="bg-white p-4 rounded-lg border border-gray-200">
+          <p class="text-sm text-gray-700">
+            <strong>Quy tắc vàng:</strong> Animation nên <strong>subtle</strong> (200-300ms) 
+            và có <strong>mục đích rõ ràng</strong>. Không animation thì tốt hơn animation sai chỗ.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</turbo-frame>
+

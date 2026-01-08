@@ -124,3 +124,193 @@
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
+
+/* ===== Presentation-specific styles ===== */
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scroll padding for fixed header */
+section {
+  scroll-margin-top: 5rem;
+}
+
+/* Section active state (for scroll tracking) */
+.section-active {
+  position: relative;
+}
+
+.section-active::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+  border-radius: 2px;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Reveal button hover effects */
+button[data-controller="reveal"] {
+  position: relative;
+  overflow: hidden;
+}
+
+button[data-controller="reveal"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button[data-controller="reveal"]:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Progress bar animation */
+[data-scroll-progress-target="bar"] {
+  transition: width 0.1s linear;
+}
+
+/* Conclusion reveal animation */
+@keyframes revealSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+turbo-frame[id^="conclusion-section"] .animate-fadeIn {
+  animation: revealSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Card hover effects */
+.bg-white.rounded-2xl.shadow-xl {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bg-white.rounded-2xl.shadow-xl:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Gradient text effect */
+.gradient-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Code block styling */
+code {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.875em;
+}
+
+/* Loading state for Turbo Frames */
+turbo-frame[busy] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Responsive adjustments for presentation */
+@media (max-width: 768px) {
+  /* Reduce padding on mobile */
+  section {
+    scroll-margin-top: 3rem;
+  }
+  
+  /* Stack grid layouts */
+  .grid.md\:grid-cols-3 {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Adjust text sizes */
+  h1 {
+    font-size: 2rem !important;
+  }
+  
+  h2 {
+    font-size: 1.5rem !important;
+  }
+  
+  /* Button sizing */
+  button[data-controller="reveal"] {
+    font-size: 1rem !important;
+    padding: 0.75rem 1.5rem !important;
+  }
+}
+
+/* Print styles (for exporting presentation) */
+@media print {
+  /* Hide progress bar and navigation */
+  [data-scroll-progress-target="bar"],
+  nav,
+  a[target="_blank"] {
+    display: none !important;
+  }
+  
+  /* Show all conclusions by default */
+  turbo-frame[id^="conclusion-section"] button {
+    display: none;
+  }
+  
+  /* Page breaks */
+  section {
+    page-break-inside: avoid;
+    page-break-after: always;
+  }
+  
+  /* Remove shadows and gradients for better printing */
+  .shadow-xl,
+  .shadow-lg {
+    box-shadow: none !important;
+    border: 1px solid #e5e7eb;
+  }
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible for keyboard navigation */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Loading spinner for Turbo Frame */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
