@@ -9,6 +9,27 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # Root path
+  root "home#index"
+
+  # Demo routes
+  namespace :demos do
+    # Loading States demos
+    get "form_submit"
+    post "submit_form"
+
+    get "data_fetch"
+    get "fetch_data"
+
+    get "page_transition"
+    get "page_transition_slow"
+
+    get "background_job"
+    post "start_job"
+    get "job_status/:id", to: "demos#job_status", as: "job_status"
+
+    # Animation and feedback demos
+    get "animations"
+    get "visual_feedback"
+  end
 end

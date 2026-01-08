@@ -1,0 +1,287 @@
+<div class="max-w-6xl mx-auto">
+  <!-- Header -->
+  <div class="mb-8">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">Animations & Micro-interactions</h1>
+    <p class="text-lg text-gray-600">
+      Smooth transitions and animations that make your UI feel alive and responsive
+    </p>
+  </div>
+
+  <!-- Button States -->
+  <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">1. Button Hover & Active States</h2>
+    <p class="text-gray-600 mb-6">
+      Buttons should provide immediate visual feedback on hover and click
+    </p>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Standard Hover -->
+      <div class="text-center">
+        <p class="text-sm font-medium text-gray-700 mb-3">Standard Hover</p>
+        <button class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200">
+          Hover Me
+        </button>
+      </div>
+
+      <!-- Scale on Hover -->
+      <div class="text-center">
+        <p class="text-sm font-medium text-gray-700 mb-3">Scale Transform</p>
+        <button class="px-6 py-3 bg-purple-600 text-white rounded-lg hover:scale-105 transition-transform duration-200">
+          Hover Me
+        </button>
+      </div>
+
+      <!-- Shadow on Hover -->
+      <div class="text-center">
+        <p class="text-sm font-medium text-gray-700 mb-3">Shadow Effect</p>
+        <button class="px-6 py-3 bg-green-600 text-white rounded-lg hover:shadow-lg transition-shadow duration-200">
+          Hover Me
+        </button>
+      </div>
+
+      <!-- Gradient Shift -->
+      <div class="text-center">
+        <p class="text-sm font-medium text-gray-700 mb-3">Gradient Shift</p>
+        <button class="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg transition-all duration-300">
+          Hover Me
+        </button>
+      </div>
+
+      <!-- Slide Up -->
+      <div class="text-center">
+        <p class="text-sm font-medium text-gray-700 mb-3">Slide Up</p>
+        <button class="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
+          Hover Me
+        </button>
+      </div>
+
+      <!-- Glow Effect -->
+      <div class="text-center">
+        <p class="text-sm font-medium text-gray-700 mb-3">Glow Effect</p>
+        <button class="px-6 py-3 bg-cyan-600 text-white rounded-lg hover:shadow-cyan-500/50 hover:shadow-xl transition-all duration-200">
+          Hover Me
+        </button>
+      </div>
+
+      <!-- Active State Demo -->
+      <div class="text-center">
+        <p class="text-sm font-medium text-gray-700 mb-3">Active (Click & Hold)</p>
+        <button class="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 active:scale-95 transition-all duration-150">
+          Click Me
+        </button>
+      </div>
+
+      <!-- Disabled State -->
+      <div class="text-center">
+        <p class="text-sm font-medium text-gray-700 mb-3">Disabled State</p>
+        <button disabled class="px-6 py-3 bg-gray-400 text-gray-200 rounded-lg cursor-not-allowed opacity-60">
+          Disabled
+        </button>
+      </div>
+
+      <!-- Loading State -->
+      <div class="text-center">
+        <p class="text-sm font-medium text-gray-700 mb-3">Loading State</p>
+        <button class="px-6 py-3 bg-blue-600 text-white rounded-lg flex items-center justify-center mx-auto cursor-wait opacity-75">
+          <svg class="animate-spin h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Loading...
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="bg-white rounded-lg shadow-lg p-8 mb-8" data-controller="toast-demo">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">2. Toast Notifications (Fade In/Out)</h2>
+    <p class="text-gray-600 mb-6">
+      Non-intrusive notifications that appear, stay briefly, and disappear smoothly
+    </p>
+
+    <div class="flex flex-wrap gap-3 mb-6">
+      <button 
+        data-action="click->toast-demo#showSuccess"
+        class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+        Show Success Toast
+      </button>
+      <button 
+        data-action="click->toast-demo#showError"
+        class="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+        Show Error Toast
+      </button>
+      <button 
+        data-action="click->toast-demo#showWarning"
+        class="px-6 py-3 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors">
+        Show Warning Toast
+      </button>
+      <button 
+        data-action="click->toast-demo#showInfo"
+        class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+        Show Info Toast
+      </button>
+    </div>
+
+    <!-- Toast Container -->
+    <div data-toast-demo-target="container" class="toast-container"></div>
+
+    <div class="bg-gray-50 rounded-lg p-4 text-sm text-gray-700">
+      <strong>Animation:</strong> Toasts fade in from the top with a slide animation, stay for 3 seconds, then fade out.
+    </div>
+  </div>
+
+  <!-- List Item Animations -->
+  <div class="bg-white rounded-lg shadow-lg p-8 mb-8" data-controller="list-animation">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">3. List Items (Appear/Disappear)</h2>
+    <p class="text-gray-600 mb-6">
+      Smooth animations when adding or removing items from a list
+    </p>
+
+    <div class="flex gap-3 mb-6">
+      <button 
+        data-action="click->list-animation#addItem"
+        class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        Add Item
+      </button>
+      <button 
+        data-action="click->list-animation#clearAll"
+        class="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+        Clear All
+      </button>
+    </div>
+
+    <div data-list-animation-target="list" class="space-y-3 min-h-[100px]">
+      <!-- Items will be added here -->
+    </div>
+
+    <div class="bg-gray-50 rounded-lg p-4 text-sm text-gray-700 mt-6">
+      <strong>Animation:</strong> New items slide in from the right with a fade. Removed items fade out and slide to the left.
+    </div>
+  </div>
+
+  <!-- Form Error Shake -->
+  <div class="bg-white rounded-lg shadow-lg p-8 mb-8" data-controller="form-shake">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">4. Form Error Shake Effect</h2>
+    <p class="text-gray-600 mb-6">
+      Subtle shake animation draws attention to form errors without being annoying
+    </p>
+
+    <div class="max-w-md">
+      <form data-action="submit->form-shake#handleSubmit">
+        <div class="space-y-4">
+          <div data-form-shake-target="emailGroup">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+            <input 
+              type="email" 
+              data-form-shake-target="emailInput"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Enter your email">
+            <p data-form-shake-target="emailError" class="hidden text-red-600 text-sm mt-1">
+              Please enter a valid email address
+            </p>
+          </div>
+
+          <div data-form-shake-target="passwordGroup">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+            <input 
+              type="password"
+              data-form-shake-target="passwordInput" 
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Enter your password">
+            <p data-form-shake-target="passwordError" class="hidden text-red-600 text-sm mt-1">
+              Password must be at least 8 characters
+            </p>
+          </div>
+
+          <button 
+            type="submit"
+            class="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+            Submit (Try with empty fields)
+          </button>
+        </div>
+      </form>
+
+      <div class="bg-gray-50 rounded-lg p-4 text-sm text-gray-700 mt-6">
+        <strong>Try it:</strong> Submit the form with invalid data to see the shake animation. The field with the error will shake to grab your attention.
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Hover Effects -->
+  <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">5. Card Hover Effects</h2>
+    <p class="text-gray-600 mb-6">
+      Cards that respond to interaction create a more engaging interface
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Lift on Hover -->
+      <div class="bg-gray-50 rounded-lg p-6 hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <h3 class="font-semibold text-gray-900 mb-2">Lift Effect</h3>
+        <p class="text-sm text-gray-600">Hover to see lift animation</p>
+      </div>
+
+      <!-- Border Color Change -->
+      <div class="bg-gray-50 rounded-lg p-6 border-2 border-transparent hover:border-purple-500 transition-colors duration-300 cursor-pointer">
+        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+          </svg>
+        </div>
+        <h3 class="font-semibold text-gray-900 mb-2">Border Highlight</h3>
+        <p class="text-sm text-gray-600">Hover to see border change</p>
+      </div>
+
+      <!-- Background Gradient -->
+      <div class="bg-gradient-to-br from-gray-50 to-gray-100 hover:from-green-50 hover:to-green-100 rounded-lg p-6 transition-all duration-500 cursor-pointer">
+        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 class="font-semibold text-gray-900 mb-2">Gradient Shift</h3>
+        <p class="text-sm text-gray-600">Hover to see gradient change</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Best Practices -->
+  <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-6">
+    <h3 class="text-xl font-bold text-gray-900 mb-4">✨ Animation Best Practices</h3>
+    <div class="grid md:grid-cols-2 gap-6 text-sm text-gray-700">
+      <div>
+        <h4 class="font-semibold text-gray-900 mb-2">Do:</h4>
+        <ul class="space-y-1 ml-4">
+          <li>✓ Keep animations subtle and quick (150-300ms)</li>
+          <li>✓ Use easing functions for natural feel</li>
+          <li>✓ Animate transform and opacity (better performance)</li>
+          <li>✓ Provide visual feedback for interactions</li>
+          <li>✓ Be consistent across your interface</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-gray-900 mb-2">Don't:</h4>
+        <ul class="space-y-1 ml-4">
+          <li>✗ Make animations too slow (> 500ms)</li>
+          <li>✗ Animate width/height (causes reflow)</li>
+          <li>✗ Use animations excessively</li>
+          <li>✗ Ignore user preferences (prefers-reduced-motion)</li>
+          <li>✗ Sacrifice usability for flashiness</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+

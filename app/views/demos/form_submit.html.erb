@@ -1,0 +1,201 @@
+<div class="max-w-7xl mx-auto">
+  <!-- Header -->
+  <div class="mb-8">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">Gửi Form: Spinner vs Skeleton</h1>
+    <p class="text-lg text-gray-600">
+      So sánh hai cách xử lý trạng thái loading khi gửi form
+    </p>
+  </div>
+
+  <!-- Comparison Grid -->
+  <div class="grid lg:grid-cols-2 gap-8">
+    <!-- Left: Spinner Approach -->
+    <div class="bg-white rounded-lg shadow-lg p-8">
+      <div class="mb-6">
+        <div class="flex items-center mb-2">
+          <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">Cách tiếp cận 1</span>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Button với Spinner</h2>
+        <p class="text-gray-600">
+          Disable button và hiển thị spinner icon. Đơn giản nhưng phản hồi ít.
+        </p>
+      </div>
+
+      <div data-controller="form-spinner">
+        <%= form_with url: demos_submit_form_path, method: :post, data: { 
+          "form-spinner-target": "form",
+          "action": "submit->form-spinner#submit"
+        } do |f| %>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Tên</label>
+              <%= f.text_field :name, 
+                class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent",
+                placeholder: "Nhập tên của bạn",
+                required: true %>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+              <%= f.email_field :email,
+                class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent",
+                placeholder: "Nhập email của bạn",
+                required: true %>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Tin nhắn</label>
+              <%= f.text_area :message,
+                rows: 4,
+                class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent",
+                placeholder: "Tin nhắn của bạn...",
+                required: true %>
+            </div>
+
+            <button 
+              type="submit"
+              data-form-spinner-target="button"
+              class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors duration-200 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed">
+              <span data-form-spinner-target="buttonText">Gửi Form</span>
+              <svg data-form-spinner-target="spinner" class="hidden animate-spin ml-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </button>
+          </div>
+        <% end %>
+
+        <div data-form-spinner-target="result" class="mt-4"></div>
+      </div>
+
+      <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+        <h3 class="font-semibold text-gray-900 mb-2">Ưu điểm:</h3>
+        <ul class="text-sm text-gray-600 space-y-1 mb-3">
+          <li>✓ Đơn giản để triển khai</li>
+          <li>✓ Trạng thái "đang xử lý" rõ ràng</li>
+          <li>✓ Ngăn gửi form trùng lặp</li>
+        </ul>
+        <h3 class="font-semibold text-gray-900 mb-2">Nhược điểm:</h3>
+        <ul class="text-sm text-gray-600 space-y-1">
+          <li>✗ Layout shift khi spinner xuất hiện</li>
+          <li>✗ Không có ngữ cảnh về những gì đang được xử lý</li>
+          <li>✗ Có thể cảm thấy chậm với thao tác dài</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right: Skeleton Approach -->
+    <div class="bg-white rounded-lg shadow-lg p-8">
+      <div class="mb-6">
+        <div class="flex items-center mb-2">
+          <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-3 py-1 rounded-full">Cách tiếp cận 2</span>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Skeleton Screen</h2>
+        <p class="text-gray-600">
+          Thay thế form bằng skeleton placeholders. Hiệu suất cảm nhận tốt hơn.
+        </p>
+      </div>
+
+      <div data-controller="form-skeleton">
+        <!-- Form -->
+        <div data-form-skeleton-target="formContainer">
+          <%= form_with url: demos_submit_form_path, method: :post, data: { 
+            "form-skeleton-target": "form",
+            "action": "submit->form-skeleton#submit"
+          } do |f| %>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Tên</label>
+                <%= f.text_field :name,
+                  class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent",
+                  placeholder: "Nhập tên của bạn",
+                  required: true %>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                <%= f.email_field :email,
+                  class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent",
+                  placeholder: "Nhập email của bạn",
+                  required: true %>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Tin nhắn</label>
+                <%= f.text_area :message,
+                  rows: 4,
+                  class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent",
+                  placeholder: "Tin nhắn của bạn...",
+                  required: true %>
+              </div>
+
+              <button 
+                type="submit"
+                class="w-full bg-purple-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-purple-700 transition-colors duration-200">
+                Gửi Form
+              </button>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Skeleton Loader (hidden by default) -->
+        <div data-form-skeleton-target="skeleton" class="hidden space-y-4 animate-fadeIn">
+          <div>
+            <div class="h-5 w-20 bg-gray-200 rounded mb-2 skeleton"></div>
+            <div class="h-10 w-full bg-gray-200 rounded skeleton"></div>
+          </div>
+          <div>
+            <div class="h-5 w-24 bg-gray-200 rounded mb-2 skeleton"></div>
+            <div class="h-10 w-full bg-gray-200 rounded skeleton"></div>
+          </div>
+          <div>
+            <div class="h-5 w-28 bg-gray-200 rounded mb-2 skeleton"></div>
+            <div class="h-32 w-full bg-gray-200 rounded skeleton"></div>
+          </div>
+          <div class="h-12 w-full bg-gray-200 rounded skeleton"></div>
+        </div>
+
+        <!-- Result -->
+        <div data-form-skeleton-target="result" class="mt-4"></div>
+      </div>
+
+      <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+        <h3 class="font-semibold text-gray-900 mb-2">Ưu điểm:</h3>
+        <ul class="text-sm text-gray-600 space-y-1 mb-3">
+          <li>✓ Hiệu suất cảm nhận tốt hơn</li>
+          <li>✓ Duy trì cấu trúc layout</li>
+          <li>✓ Hiển thị nội dung đang được tải</li>
+          <li>✓ Phản hồi trực quan hấp dẫn hơn</li>
+        </ul>
+        <h3 class="font-semibold text-gray-900 mb-2">Nhược điểm:</h3>
+        <ul class="text-sm text-gray-600 space-y-1">
+          <li>✗ Phức tạp hơn để triển khai</li>
+          <li>✗ Cần nhiều CSS/HTML hơn</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Best Practices -->
+  <div class="mt-8 bg-blue-50 rounded-lg p-6">
+    <h3 class="text-xl font-bold text-gray-900 mb-4">💡 Thực hành tốt nhất</h3>
+    <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+      <div>
+        <strong>Dùng Spinner khi:</strong>
+        <ul class="mt-2 space-y-1 ml-4">
+          <li>• Thao tác nhanh (&lt; 2 giây)</li>
+          <li>• Hành động đơn giản, một bước</li>
+          <li>• Tương tác chỉ với button</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Dùng Skeleton khi:</strong>
+        <ul class="mt-2 space-y-1 ml-4">
+          <li>• Tải nội dung có cấu trúc</li>
+          <li>• Thao tác mất 2+ giây</li>
+          <li>• Tải trang lần đầu</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,159 @@
+<div class="max-w-5xl mx-auto">
+  <!-- Header -->
+  <div class="mb-8">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">Page Transitions & Progress Bars</h1>
+    <p class="text-lg text-gray-600">
+      Visual feedback during navigation using Turbo Drive progress bar
+    </p>
+  </div>
+
+  <!-- Turbo Progress Bar Info -->
+  <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Turbo Drive Progress Bar</h2>
+    <p class="text-gray-600 mb-4">
+      Hotwire's Turbo automatically shows a progress bar at the top of the page during navigation. 
+      Click the links below to see it in action!
+    </p>
+    
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+      <div class="flex items-start">
+        <svg class="w-6 h-6 text-blue-600 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div class="text-sm text-blue-900">
+          <strong>Try it:</strong> The progress bar appears at the very top of the window (look for a thin blue line). 
+          It provides instant feedback that the page is loading.
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo Links -->
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="border border-gray-200 rounded-lg p-6 hover:border-blue-500 transition-colors">
+        <h3 class="font-semibold text-gray-900 mb-2">Normal Navigation</h3>
+        <p class="text-sm text-gray-600 mb-4">
+          Navigate between pages. Turbo makes it feel instant!
+        </p>
+        <div class="space-y-2">
+          <%= link_to "Go to Home", root_path, class: "block text-blue-600 hover:text-blue-700 text-sm font-medium" %>
+          <%= link_to "Go to Animations", demos_animations_path, class: "block text-blue-600 hover:text-blue-700 text-sm font-medium" %>
+          <%= link_to "Go to Visual Feedback", demos_visual_feedback_path, class: "block text-blue-600 hover:text-blue-700 text-sm font-medium" %>
+        </div>
+      </div>
+
+      <div class="border border-gray-200 rounded-lg p-6 hover:border-purple-500 transition-colors bg-purple-50">
+        <h3 class="font-semibold text-gray-900 mb-2">Slow Page Load</h3>
+        <p class="text-sm text-gray-600 mb-4">
+          Simulated 2-second delay to clearly see the progress bar
+        </p>
+        <%= link_to demos_page_transition_slow_path, 
+          class: "inline-flex items-center px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition-colors" do %>
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          Load Slow Page
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Progress Indicator -->
+  <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Custom Loading Overlay</h2>
+    <p class="text-gray-600 mb-6">
+      For longer operations, you can show a custom overlay with more context
+    </p>
+
+    <div data-controller="custom-progress">
+      <button 
+        data-action="click->custom-progress#showProgress"
+        class="w-full md:w-auto px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all transform hover:scale-105">
+        Simulate Long Operation (5 seconds)
+      </button>
+
+      <!-- Progress Overlay -->
+      <div data-custom-progress-target="overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-md mx-4 shadow-2xl">
+          <div class="text-center">
+            <svg class="animate-spin h-16 w-16 text-blue-600 mx-auto mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Processing...</h3>
+            <p class="text-gray-600 mb-4">Please wait while we complete the operation</p>
+            
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-3 mb-2 overflow-hidden">
+              <div 
+                data-custom-progress-target="progressBar"
+                class="bg-gradient-to-r from-blue-500 to-purple-500 h-3 rounded-full transition-all duration-300"
+                style="width: 0%"></div>
+            </div>
+            <p data-custom-progress-target="progressText" class="text-sm text-gray-500">0%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Fade Effects -->
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Fade Transitions</h2>
+    <p class="text-gray-600 mb-6">
+      Smooth fade in/out effects for page changes create a polished experience
+    </p>
+
+    <div class="bg-gray-50 rounded-lg p-6">
+      <h3 class="font-semibold text-gray-900 mb-3">How Turbo Handles Transitions:</h3>
+      <ol class="space-y-3 text-gray-700">
+        <li class="flex items-start">
+          <span class="bg-blue-100 text-blue-800 text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">1</span>
+          <div>
+            <strong>Show progress bar</strong> - Instant visual feedback that something is happening
+          </div>
+        </li>
+        <li class="flex items-start">
+          <span class="bg-blue-100 text-blue-800 text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">2</span>
+          <div>
+            <strong>Fetch new page</strong> - Request HTML in the background
+          </div>
+        </li>
+        <li class="flex items-start">
+          <span class="bg-blue-100 text-blue-800 text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">3</span>
+          <div>
+            <strong>Replace content</strong> - Swap the body content (with optional animations)
+          </div>
+        </li>
+        <li class="flex items-start">
+          <span class="bg-blue-100 text-blue-800 text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">4</span>
+          <div>
+            <strong>Update browser history</strong> - Push new URL to history
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Benefits -->
+  <div class="mt-8 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-6">
+    <h3 class="text-xl font-bold text-gray-900 mb-4">✨ Benefits of Progress Indicators</h3>
+    <div class="grid md:grid-cols-3 gap-4 text-sm text-gray-700">
+      <div class="bg-white rounded-lg p-4">
+        <div class="text-2xl mb-2">⚡</div>
+        <strong>Reduces perceived wait time</strong>
+        <p class="text-gray-600 mt-1">Users feel like things are happening faster</p>
+      </div>
+      <div class="bg-white rounded-lg p-4">
+        <div class="text-2xl mb-2">🎯</div>
+        <strong>Provides feedback</strong>
+        <p class="text-gray-600 mt-1">Users know their action was registered</p>
+      </div>
+      <div class="bg-white rounded-lg p-4">
+        <div class="text-2xl mb-2">😌</div>
+        <strong>Reduces anxiety</strong>
+        <p class="text-gray-600 mt-1">Clear that the app is working, not frozen</p>
+      </div>
+    </div>
+  </div>
+</div>
+
