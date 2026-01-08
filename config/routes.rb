@@ -11,6 +11,9 @@ Rails.application.routes.draw do
 
   # Root path
   root "home#index"
+  
+  # Locale switcher
+  post "switch_locale", to: "application#switch_locale"
 
   # Demo routes
   namespace :demos do

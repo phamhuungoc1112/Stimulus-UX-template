@@ -3,7 +3,7 @@
   <div class="mb-8">
     <h1 class="text-4xl font-bold text-gray-900 mb-4">Animations & Micro-interactions</h1>
     <p class="text-lg text-gray-600">
-      Smooth transitions and animations that make your UI feel alive and responsive
+      Transitions mượt mà và animations làm cho UI của bạn sống động và responsive
     </p>
   </div>
 
@@ -11,83 +11,74 @@
   <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
     <h2 class="text-2xl font-bold text-gray-900 mb-4">1. Button Hover & Active States</h2>
     <p class="text-gray-600 mb-6">
-      Buttons should provide immediate visual feedback on hover and click
+      Buttons nên cung cấp phản hồi trực quan ngay lập tức khi hover và click
     </p>
 
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Standard Hover -->
       <div class="text-center">
-        <p class="text-sm font-medium text-gray-700 mb-3">Standard Hover</p>
+        <p class="text-sm font-medium text-gray-700 mb-3">Hover chuẩn</p>
         <button class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200">
-          Hover Me
+          Hover vào
         </button>
       </div>
 
-      <!-- Scale on Hover -->
       <div class="text-center">
         <p class="text-sm font-medium text-gray-700 mb-3">Scale Transform</p>
         <button class="px-6 py-3 bg-purple-600 text-white rounded-lg hover:scale-105 transition-transform duration-200">
-          Hover Me
+          Hover vào
         </button>
       </div>
 
-      <!-- Shadow on Hover -->
       <div class="text-center">
-        <p class="text-sm font-medium text-gray-700 mb-3">Shadow Effect</p>
+        <p class="text-sm font-medium text-gray-700 mb-3">Hiệu ứng Shadow</p>
         <button class="px-6 py-3 bg-green-600 text-white rounded-lg hover:shadow-lg transition-shadow duration-200">
-          Hover Me
+          Hover vào
         </button>
       </div>
 
-      <!-- Gradient Shift -->
       <div class="text-center">
         <p class="text-sm font-medium text-gray-700 mb-3">Gradient Shift</p>
         <button class="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg transition-all duration-300">
-          Hover Me
+          Hover vào
         </button>
       </div>
 
-      <!-- Slide Up -->
       <div class="text-center">
-        <p class="text-sm font-medium text-gray-700 mb-3">Slide Up</p>
+        <p class="text-sm font-medium text-gray-700 mb-3">Slide lên</p>
         <button class="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
-          Hover Me
+          Hover vào
         </button>
       </div>
 
-      <!-- Glow Effect -->
       <div class="text-center">
-        <p class="text-sm font-medium text-gray-700 mb-3">Glow Effect</p>
+        <p class="text-sm font-medium text-gray-700 mb-3">Hiệu ứng Glow</p>
         <button class="px-6 py-3 bg-cyan-600 text-white rounded-lg hover:shadow-cyan-500/50 hover:shadow-xl transition-all duration-200">
-          Hover Me
+          Hover vào
         </button>
       </div>
 
-      <!-- Active State Demo -->
       <div class="text-center">
-        <p class="text-sm font-medium text-gray-700 mb-3">Active (Click & Hold)</p>
+        <p class="text-sm font-medium text-gray-700 mb-3">Active (Click & giữ)</p>
         <button class="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 active:scale-95 transition-all duration-150">
-          Click Me
+          Click vào
         </button>
       </div>
 
-      <!-- Disabled State -->
       <div class="text-center">
-        <p class="text-sm font-medium text-gray-700 mb-3">Disabled State</p>
+        <p class="text-sm font-medium text-gray-700 mb-3">Trạng thái Disabled</p>
         <button disabled class="px-6 py-3 bg-gray-400 text-gray-200 rounded-lg cursor-not-allowed opacity-60">
-          Disabled
+          Đã tắt
         </button>
       </div>
 
-      <!-- Loading State -->
       <div class="text-center">
-        <p class="text-sm font-medium text-gray-700 mb-3">Loading State</p>
+        <p class="text-sm font-medium text-gray-700 mb-3">Trạng thái Loading</p>
         <button class="px-6 py-3 bg-blue-600 text-white rounded-lg flex items-center justify-center mx-auto cursor-wait opacity-75">
           <svg class="animate-spin h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
-          Loading...
+          Đang tải...
         </button>
       </div>
     </div>
@@ -97,45 +88,44 @@
   <div class="bg-white rounded-lg shadow-lg p-8 mb-8" data-controller="toast-demo">
     <h2 class="text-2xl font-bold text-gray-900 mb-4">2. Toast Notifications (Fade In/Out)</h2>
     <p class="text-gray-600 mb-6">
-      Non-intrusive notifications that appear, stay briefly, and disappear smoothly
+      Thông báo không xâm phạm xuất hiện, ở lại một chút, rồi biến mất mượt mà
     </p>
 
     <div class="flex flex-wrap gap-3 mb-6">
       <button 
         data-action="click->toast-demo#showSuccess"
         class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
-        Show Success Toast
+        Hiển thị Toast Thành công
       </button>
       <button 
         data-action="click->toast-demo#showError"
         class="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
-        Show Error Toast
+        Hiển thị Toast Lỗi
       </button>
       <button 
         data-action="click->toast-demo#showWarning"
         class="px-6 py-3 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors">
-        Show Warning Toast
+        Hiển thị Toast Cảnh báo
       </button>
       <button 
         data-action="click->toast-demo#showInfo"
         class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-        Show Info Toast
+        Hiển thị Toast Thông tin
       </button>
     </div>
 
-    <!-- Toast Container -->
     <div data-toast-demo-target="container" class="toast-container"></div>
 
     <div class="bg-gray-50 rounded-lg p-4 text-sm text-gray-700">
-      <strong>Animation:</strong> Toasts fade in from the top with a slide animation, stay for 3 seconds, then fade out.
+      <strong>Animation:</strong> Toasts fade in từ trên với slide animation, ở lại 3 giây, sau đó fade out.
     </div>
   </div>
 
   <!-- List Item Animations -->
   <div class="bg-white rounded-lg shadow-lg p-8 mb-8" data-controller="list-animation">
-    <h2 class="text-2xl font-bold text-gray-900 mb-4">3. List Items (Appear/Disappear)</h2>
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">3. List Items (Xuất hiện/Biến mất)</h2>
     <p class="text-gray-600 mb-6">
-      Smooth animations when adding or removing items from a list
+      Animations mượt mà khi thêm hoặc xóa items khỏi danh sách
     </p>
 
     <div class="flex gap-3 mb-6">
@@ -145,7 +135,7 @@
         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
         </svg>
-        Add Item
+        Thêm Item
       </button>
       <button 
         data-action="click->list-animation#clearAll"
@@ -153,7 +143,7 @@
         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
         </svg>
-        Clear All
+        Xóa tất cả
       </button>
     </div>
 
@@ -162,7 +152,7 @@
     </div>
 
     <div class="bg-gray-50 rounded-lg p-4 text-sm text-gray-700 mt-6">
-      <strong>Animation:</strong> New items slide in from the right with a fade. Removed items fade out and slide to the left.
+      <strong>Animation:</strong> Items mới slide in từ bên phải với fade. Items bị xóa fade out và slide sang trái.
     </div>
   </div>
 
@@ -170,46 +160,46 @@
   <div class="bg-white rounded-lg shadow-lg p-8 mb-8" data-controller="form-shake">
     <h2 class="text-2xl font-bold text-gray-900 mb-4">4. Form Error Shake Effect</h2>
     <p class="text-gray-600 mb-6">
-      Subtle shake animation draws attention to form errors without being annoying
+      Animation shake tinh tế thu hút sự chú ý vào lỗi form mà không gây khó chịu
     </p>
 
     <div class="max-w-md">
       <form data-action="submit->form-shake#handleSubmit">
         <div class="space-y-4">
           <div data-form-shake-target="emailGroup">
-            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Địa chỉ Email</label>
             <input 
               type="email" 
               data-form-shake-target="emailInput"
               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="Enter your email">
+              placeholder="Nhập email của bạn">
             <p data-form-shake-target="emailError" class="hidden text-red-600 text-sm mt-1">
-              Please enter a valid email address
+              Vui lòng nhập địa chỉ email hợp lệ
             </p>
           </div>
 
           <div data-form-shake-target="passwordGroup">
-            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu</label>
             <input 
               type="password"
               data-form-shake-target="passwordInput" 
               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="Enter your password">
+              placeholder="Nhập mật khẩu">
             <p data-form-shake-target="passwordError" class="hidden text-red-600 text-sm mt-1">
-              Password must be at least 8 characters
+              Mật khẩu phải có ít nhất 8 ký tự
             </p>
           </div>
 
           <button 
             type="submit"
             class="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-            Submit (Try with empty fields)
+            Gửi (Thử với field trống)
           </button>
         </div>
       </form>
 
       <div class="bg-gray-50 rounded-lg p-4 text-sm text-gray-700 mt-6">
-        <strong>Try it:</strong> Submit the form with invalid data to see the shake animation. The field with the error will shake to grab your attention.
+        <strong>Thử ngay:</strong> Gửi form với dữ liệu không hợp lệ để thấy shake animation. Field có lỗi sẽ shake để thu hút sự chú ý.
       </div>
     </div>
   </div>
@@ -218,22 +208,20 @@
   <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
     <h2 class="text-2xl font-bold text-gray-900 mb-4">5. Card Hover Effects</h2>
     <p class="text-gray-600 mb-6">
-      Cards that respond to interaction create a more engaging interface
+      Cards phản hồi với tương tác tạo giao diện hấp dẫn hơn
     </p>
 
     <div class="grid md:grid-cols-3 gap-6">
-      <!-- Lift on Hover -->
       <div class="bg-gray-50 rounded-lg p-6 hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
         <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
           <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         </div>
-        <h3 class="font-semibold text-gray-900 mb-2">Lift Effect</h3>
-        <p class="text-sm text-gray-600">Hover to see lift animation</p>
+        <h3 class="font-semibold text-gray-900 mb-2">Hiệu ứng Lift</h3>
+        <p class="text-sm text-gray-600">Hover để thấy lift animation</p>
       </div>
 
-      <!-- Border Color Change -->
       <div class="bg-gray-50 rounded-lg p-6 border-2 border-transparent hover:border-purple-500 transition-colors duration-300 cursor-pointer">
         <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
           <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -241,10 +229,9 @@
           </svg>
         </div>
         <h3 class="font-semibold text-gray-900 mb-2">Border Highlight</h3>
-        <p class="text-sm text-gray-600">Hover to see border change</p>
+        <p class="text-sm text-gray-600">Hover để thấy border thay đổi</p>
       </div>
 
-      <!-- Background Gradient -->
       <div class="bg-gradient-to-br from-gray-50 to-gray-100 hover:from-green-50 hover:to-green-100 rounded-lg p-6 transition-all duration-500 cursor-pointer">
         <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
           <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -252,36 +239,35 @@
           </svg>
         </div>
         <h3 class="font-semibold text-gray-900 mb-2">Gradient Shift</h3>
-        <p class="text-sm text-gray-600">Hover to see gradient change</p>
+        <p class="text-sm text-gray-600">Hover để thấy gradient thay đổi</p>
       </div>
     </div>
   </div>
 
   <!-- Best Practices -->
   <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-6">
-    <h3 class="text-xl font-bold text-gray-900 mb-4">✨ Animation Best Practices</h3>
+    <h3 class="text-xl font-bold text-gray-900 mb-4">✨ Thực hành tốt nhất về Animation</h3>
     <div class="grid md:grid-cols-2 gap-6 text-sm text-gray-700">
       <div>
-        <h4 class="font-semibold text-gray-900 mb-2">Do:</h4>
+        <h4 class="font-semibold text-gray-900 mb-2">Nên:</h4>
         <ul class="space-y-1 ml-4">
-          <li>✓ Keep animations subtle and quick (150-300ms)</li>
-          <li>✓ Use easing functions for natural feel</li>
-          <li>✓ Animate transform and opacity (better performance)</li>
-          <li>✓ Provide visual feedback for interactions</li>
-          <li>✓ Be consistent across your interface</li>
+          <li>✓ Giữ animations tinh tế và nhanh (150-300ms)</li>
+          <li>✓ Sử dụng easing functions cho cảm giác tự nhiên</li>
+          <li>✓ Animate transform và opacity (hiệu suất tốt hơn)</li>
+          <li>✓ Cung cấp phản hồi trực quan cho tương tác</li>
+          <li>✓ Nhất quán trong toàn bộ giao diện</li>
         </ul>
       </div>
       <div>
-        <h4 class="font-semibold text-gray-900 mb-2">Don't:</h4>
+        <h4 class="font-semibold text-gray-900 mb-2">Không nên:</h4>
         <ul class="space-y-1 ml-4">
-          <li>✗ Make animations too slow (> 500ms)</li>
-          <li>✗ Animate width/height (causes reflow)</li>
-          <li>✗ Use animations excessively</li>
-          <li>✗ Ignore user preferences (prefers-reduced-motion)</li>
-          <li>✗ Sacrifice usability for flashiness</li>
+          <li>✗ Làm animations quá chậm (> 500ms)</li>
+          <li>✗ Animate width/height (gây reflow)</li>
+          <li>✗ Sử dụng animations quá mức</li>
+          <li>✗ Bỏ qua user preferences (prefers-reduced-motion)</li>
+          <li>✗ Hy sinh khả năng sử dụng vì flashiness</li>
         </ul>
       </div>
     </div>
   </div>
 </div>
-

@@ -1,31 +1,35 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  nav:
+    brand: "UX Demo"
+    home: "Home"
+    loading_states: "Loading States"
+    form_submit: "Form Submit"
+    data_fetch: "Data Fetch"
+    page_transition: "Page Transition"
+    background_job: "Background Job"
+    animations: "Animations"
+    visual_feedback: "Visual Feedback"
+    
+  home:
+    title: "Loading States, Animation & UX Demo"
+    subtitle: "Interaction Layer: JavaScript, Hotwire & User Experience"
+    description: "Learn how to improve UX through visual feedback"
+    
+    loading_states_title: "Loading States"
+    loading_states_desc: "Different loading patterns for different scenarios. Compare spinner vs skeleton approaches."
+    
+    animations_title: "Animations"
+    animations_desc: "Smooth transitions and micro-interactions that enhance user experience."
+    view_all: "View All Animations"
+    
+    feedback_title: "Visual Feedback"
+    feedback_desc: "\"The app is talking to the user\" - Clear, immediate feedback for every action."
+    explore_examples: "Explore Interactive Examples →"
+    
+    concepts_title: "Key Concepts"
+    right_pattern: "Right Loading Pattern"
+    right_pattern_desc: "Choose the appropriate loading indicator based on context and expected wait time."
+    smooth_animations: "Smooth Animations"
+    smooth_animations_desc: "Micro-interactions make the interface feel responsive and alive."
+    clear_feedback: "Clear Feedback"
+    clear_feedback_desc: "Always let users know what's happening and whether their actions succeeded."

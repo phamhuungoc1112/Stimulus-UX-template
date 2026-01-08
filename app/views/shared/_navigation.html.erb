@@ -4,33 +4,49 @@
       <!-- Logo/Brand -->
       <div class="flex-shrink-0">
         <%= link_to root_path, class: "text-2xl font-bold text-blue-600 hover:text-blue-700" do %>
-          UX Demo
+          <%= t('nav.brand') %>
         <% end %>
       </div>
 
       <!-- Desktop Navigation -->
       <div class="hidden md:flex md:items-center md:space-x-4">
-        <%= link_to "Trang chủ", root_path, class: nav_link_class(root_path) %>
+        <%= link_to t('nav.home'), root_path, class: nav_link_class(root_path) %>
         
         <div class="relative group">
           <button class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 inline-flex items-center">
-            Trạng thái Loading
+            <%= t('nav.loading_states') %>
             <svg class="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
           <div class="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
             <div class="py-1">
-              <%= link_to "Gửi Form", demos_form_submit_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600" %>
-              <%= link_to "Tải Dữ liệu", demos_data_fetch_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600" %>
-              <%= link_to "Chuyển Trang", demos_page_transition_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600" %>
-              <%= link_to "Background Job", demos_background_job_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600" %>
+              <%= link_to t('nav.form_submit'), demos_form_submit_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600" %>
+              <%= link_to t('nav.data_fetch'), demos_data_fetch_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600" %>
+              <%= link_to t('nav.page_transition'), demos_page_transition_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600" %>
+              <%= link_to t('nav.background_job'), demos_background_job_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600" %>
             </div>
           </div>
         </div>
 
-        <%= link_to "Animations", demos_animations_path, class: nav_link_class(demos_animations_path) %>
-        <%= link_to "Phản hồi trực quan", demos_visual_feedback_path, class: nav_link_class(demos_visual_feedback_path) %>
+        <%= link_to t('nav.animations'), demos_animations_path, class: nav_link_class(demos_animations_path) %>
+        <%= link_to t('nav.visual_feedback'), demos_visual_feedback_path, class: nav_link_class(demos_visual_feedback_path) %>
+        
+        <!-- Language Switcher -->
+        <div class="relative group ml-4">
+          <button class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 inline-flex items-center border border-gray-300">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+            </svg>
+            <%= I18n.locale == :vi ? 'VI' : 'EN' %>
+          </button>
+          <div class="absolute right-0 mt-2 w-32 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <div class="py-1">
+              <%= button_to "English", switch_locale_path(locale: :en), method: :post, class: "w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 #{I18n.locale == :en ? 'bg-blue-50 text-blue-600 font-semibold' : ''}" %>
+              <%= button_to "Tiếng Việt", switch_locale_path(locale: :vi), method: :post, class: "w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 #{I18n.locale == :vi ? 'bg-blue-50 text-blue-600 font-semibold' : ''}" %>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Mobile menu button -->
@@ -47,16 +63,21 @@
   <!-- Mobile menu -->
   <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200">
     <div class="px-2 pt-2 pb-3 space-y-1">
-      <%= link_to "Trang chủ", root_path, class: "block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
+      <%= link_to t('nav.home'), root_path, class: "block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
       
-      <div class="px-3 py-2 text-sm font-semibold text-gray-500 uppercase tracking-wider">Trạng thái Loading</div>
-      <%= link_to "Gửi Form", demos_form_submit_path, class: "block px-6 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
-      <%= link_to "Tải Dữ liệu", demos_data_fetch_path, class: "block px-6 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
-      <%= link_to "Chuyển Trang", demos_page_transition_path, class: "block px-6 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
-      <%= link_to "Background Job", demos_background_job_path, class: "block px-6 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
+      <div class="px-3 py-2 text-sm font-semibold text-gray-500 uppercase tracking-wider"><%= t('nav.loading_states') %></div>
+      <%= link_to t('nav.form_submit'), demos_form_submit_path, class: "block px-6 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
+      <%= link_to t('nav.data_fetch'), demos_data_fetch_path, class: "block px-6 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
+      <%= link_to t('nav.page_transition'), demos_page_transition_path, class: "block px-6 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
+      <%= link_to t('nav.background_job'), demos_background_job_path, class: "block px-6 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
       
-      <%= link_to "Animations", demos_animations_path, class: "block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
-      <%= link_to "Phản hồi trực quan", demos_visual_feedback_path, class: "block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
+      <%= link_to t('nav.animations'), demos_animations_path, class: "block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
+      <%= link_to t('nav.visual_feedback'), demos_visual_feedback_path, class: "block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50" %>
+      
+      <!-- Mobile Language Switcher -->
+      <div class="px-3 py-2 text-sm font-semibold text-gray-500 uppercase tracking-wider">Language</div>
+      <%= button_to "English", switch_locale_path(locale: :en), method: :post, class: "w-full text-left block px-6 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 #{I18n.locale == :en ? 'bg-blue-50 text-blue-600 font-semibold' : ''}" %>
+      <%= button_to "Tiếng Việt", switch_locale_path(locale: :vi), method: :post, class: "w-full text-left block px-6 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 #{I18n.locale == :vi ? 'bg-blue-50 text-blue-600 font-semibold' : ''}" %>
     </div>
   </div>
 </nav>
@@ -74,4 +95,3 @@
     }
   });
 </script>
-

@@ -1,0 +1,36 @@
+vi:
+  nav:
+    brand: "UX Demo"
+    home: "Trang chủ"
+    loading_states: "Trạng thái Loading"
+    form_submit: "Gửi Form"
+    data_fetch: "Tải Dữ liệu"
+    page_transition: "Chuyển Trang"
+    background_job: "Background Job"
+    animations: "Animations"
+    visual_feedback: "Phản hồi trực quan"
+    
+  home:
+    title: "Demo Loading States, Animation & UX"
+    subtitle: "Interaction Layer: JavaScript, Hotwire & Trải nghiệm người dùng"
+    description: "Học cách cải thiện UX thông qua phản hồi trực quan"
+    
+    loading_states_title: "Trạng thái Loading"
+    loading_states_desc: "Các pattern loading khác nhau cho từng tình huống. So sánh giữa spinner và skeleton."
+    
+    animations_title: "Animations"
+    animations_desc: "Transitions mượt mà và micro-interactions giúp nâng cao trải nghiệm người dùng."
+    view_all: "Xem tất cả Animations"
+    
+    feedback_title: "Phản hồi trực quan"
+    feedback_desc: "\"App đang nói chuyện với người dùng\" - Phản hồi rõ ràng, tức thì cho mọi hành động."
+    explore_examples: "Khám phá các ví dụ tương tác →"
+    
+    concepts_title: "Khái niệm chính"
+    right_pattern: "Pattern Loading đúng"
+    right_pattern_desc: "Chọn loading indicator phù hợp dựa trên ngữ cảnh và thời gian chờ dự kiến."
+    smooth_animations: "Animations mượt mà"
+    smooth_animations_desc: "Micro-interactions làm cho giao diện cảm thấy responsive và sống động."
+    clear_feedback: "Phản hồi rõ ràng"
+    clear_feedback_desc: "Luôn cho người dùng biết điều gì đang xảy ra và liệu hành động có thành công không."
+
